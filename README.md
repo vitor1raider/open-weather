@@ -1,7 +1,7 @@
 # 🌦 Previsão do tempo - Open Weather API
 Aplicação web de previsão do tempo desenvolvida com React, consumindo a API da OpenWeather. Permite buscar cidades e visualizar informações como temperatura, clima e condições atmosféricas em tempo real.
 
-<img width="1095" height="680" alt="image" src="https://github.com/user-attachments/assets/b8aa5321-d869-47b7-bb33-ca365dfe133c" />
+<img width="1095" height="680" alt="image" src="/public/assets/open-weather.PNG" />
 
 ## 🛠️ Funcionalidades
 - Buscar clima por cidade

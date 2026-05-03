@@ -20,7 +20,7 @@ function App() {
 
   return (
     <main className="flex items-center h-screen sm:px-0 px-4">
-      <div className="bg-white flex flex-col mx-auto p-5 rounded-2xl w-[500px] shadow-lg">
+      <div className="bg-white flex flex-col mx-auto p-5 rounded-2xl w-[500px] shadow-lg gap-4">
         <form onSubmit={handleSubmit} className="flex relative">
           <input
             type="text"
@@ -44,13 +44,18 @@ function App() {
         </form>
 
         {loading && (
-          <div className="flex justify-center mt-4 text-blue-500 text-sm">
-            Buscando...
+          <div className="flex flex-col gap-3 animate-pulse">
+            <div className="h-28 bg-neutral-100 rounded-t-lg" />
+            <div className="flex flex-col gap-2 px-4">
+              {[...Array(5)].map((_, i) => (
+                <div key={i} className="h-10 bg-neutral-100 rounded-md" />
+              ))}
+            </div>
           </div>
         )}
 
         {error && !loading && (
-          <div className="flex items-center gap-2 mt-3 px-3 py-2 bg-red-50 border border-red-200 rounded-lg text-red-500 text-sm">
+          <div className="flex items-center gap-2 p-4 bg-red-50 border border-red-200 rounded-lg text-red-500 text-sm">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               className="w-4 h-4 shrink-0"

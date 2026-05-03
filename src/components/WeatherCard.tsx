@@ -12,7 +12,7 @@ export function WeatherCard({ weather }: WeatherCardProps) {
 
   const infoItems = [
     {
-      label: "Sensação Térmica",
+      label: "Sensação térmica",
       value: `${Math.round(weather.main.feels_like)}°C`,
       icon: Thermometer,
     },
@@ -39,37 +39,49 @@ export function WeatherCard({ weather }: WeatherCardProps) {
   ];
 
   return (
-    <div className="flex flex-col py-5 text-neutral-900">
-      <div className="bg-blue-500 flex flex-col p-4 rounded-lg text-white">
-        <div className="flex justify-between items-center">
-          <span className="text-4xl font-bold">{weather.name}</span>
-          <span>{new Date().toLocaleDateString("pt-br")}</span>
+    <div className="flex flex-col text-neutral-900 animate-fade-in">
+      <div className="bg-blue-500 flex flex-wrap justify-between items-center p-4 rounded-t-lg text-white gap-2">
+        <div className="flex flex-col">
+          <span className="text-2xl font-semibold text-white">
+            {weather.name}
+          </span>
+          <p className="text-xs text-white/80 mt-0.5">
+            {new Date().toLocaleDateString("pt-br", {
+              weekday: "long",
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+            })}
+          </p>
         </div>
         <div className="flex items-center gap-2">
           <img
             src={`https://openweathermap.org/img/wn/${weather.weather[0].icon}@2x.png`}
             width={100}
             alt={description}
+            className="-ml-3 -my-2"
           />
-          <div className="flex flex-col">
-            <span className="text-4xl font-semibold">
+          <div>
+            <span className="text-4xl font-semibold text-white">
               {Math.round(weather.main.temp)}°C
             </span>
-            <span>{description}</span>
+            <p className="text-sm text-white/90 mt-1">{description}</p>
           </div>
         </div>
       </div>
 
-      <div className="rounded-lg flex flex-col p-2 divide-y divide-neutral-300">
+      <div className="border border-t-0 border-neutral-200 rounded-b-lg divide-y divide-neutral-200">
         {infoItems.map((item, index) => (
-          <div key={index} className="flex text-neutral-900 py-2">
-            <span>
-              <item.icon size={20} />
-            </span>
-            <div className="pl-4 flex justify-between w-full">
-              <span>{item.label}</span>
-              <span>{item.value}</span>
+          <div key={index} className="flex items-center gap-3 px-4 py-3">
+            <div className="w-8 h-8 rounded-md bg-neutral-100/70 flex items-center justify-center shrink-0">
+              <item.icon size={15} className="text-neutral-700" />
             </div>
+            <span className="text-sm text-neutral-500 flex-1">
+              {item.label}
+            </span>
+            <span className="text-sm font-medium text-neutral-900">
+              {item.value}
+            </span>
           </div>
         ))}
       </div>

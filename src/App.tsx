@@ -1,6 +1,7 @@
 import { FormEvent, useRef } from "react";
 import { useWeather } from "./hooks/useWeather";
 import { Search, X } from "lucide-react";
+import { WeatherCard } from "./components/WeatherCard";
 import "./index.css";
 
 function App() {
@@ -16,7 +17,7 @@ function App() {
     if (cityRef.current) cityRef.current.value = "";
     clear();
   };
-  
+
   return (
     <main className="flex items-center h-screen sm:px-0 px-4">
       <div className="bg-white flex flex-col mx-auto p-5 rounded-2xl w-[500px] shadow-lg">
@@ -63,6 +64,8 @@ function App() {
             <span>{error}</span>
           </div>
         )}
+
+        {weather && !loading && <WeatherCard weather={weather} />}
       </div>
     </main>
   );
